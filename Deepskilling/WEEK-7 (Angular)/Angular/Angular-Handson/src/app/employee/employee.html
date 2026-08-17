@@ -1,0 +1,79 @@
+<h1>Employee Registration</h1>
+
+<hr>
+
+<form #employeeForm="ngForm" (ngSubmit)="registerEmployee()">
+
+    <label>Name</label>
+
+    <br>
+
+    <input
+    type="text"
+    name="name"
+    [(ngModel)]="name"
+    required>
+
+    <br><br>
+
+    <label>Department</label>
+
+    <br>
+
+    <input
+    type="text"
+    name="department"
+    [(ngModel)]="department"
+    required>
+
+    <br><br>
+
+    <label>Location</label>
+
+    <br>
+
+    <input
+    type="text"
+    name="location"
+    [(ngModel)]="location"
+    required>
+
+    <br><br>
+
+    <label>Salary</label>
+
+    <br>
+
+    <input
+    type="number"
+    name="salary"
+    [(ngModel)]="salary"
+    required>
+
+    <br><br>
+
+    <button
+    type="submit"
+    [disabled]="employeeForm.invalid">
+
+        Register Employee
+
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Live Preview</h2>
+
+<p>Name : {{name}}</p>
+
+<p>Department : {{department}}</p>
+
+<p>Location : {{location}}</p>
+
+<p>Salary : {{salary | currency:'INR'}}</p>
+
+<hr>
+
+<img [src]="imageUrl" width="100">

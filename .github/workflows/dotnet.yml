@@ -1,0 +1,32 @@
+﻿name: CTS CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore and Build All Projects
+        shell: bash
+        run: |
+          find . -name "*.csproj" | while read project
+          do
+            echo "Processing $project"
+            dotnet restore "$project"
+            dotnet build "$project" --configuration Release --no-restore
+          done
